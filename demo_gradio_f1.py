@@ -42,7 +42,7 @@ from diffusers_helper.bucket_tools import find_nearest_bucket
 
 
 # Shared order for first-section TaylorSeer and subsequent-section ERC.
-ARCACHE_ORDER = 1
+ARCACHE_ORDER = 2
 
 
 # for win desktop probably use --server 127.0.0.1 --inbrowser
@@ -301,7 +301,7 @@ def worker(input_image, prompt, n_prompt, seed, total_second_length, latent_wind
                 clean_latent_4x_indices=clean_latent_4x_indices,
                 callback=callback,
             )
-
+            del cache_dic, current
             total_generated_latent_frames += int(generated_latents.shape[2])
             history_latents = torch.cat([history_latents, generated_latents.to(history_latents)], dim=2)
 

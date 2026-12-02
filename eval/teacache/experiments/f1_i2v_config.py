@@ -13,7 +13,7 @@ GROUPS = {
     "teacache_slow": dict(backend="tea", mode="TeaCache", steps=25, threshold=0.10),
     "teacache_fast": dict(backend="tea", mode="TeaCache", steps=25, threshold=0.20),
     "taylorseer": dict(backend="taylor", mode="TaylorSeer", steps=25,
-                       max_order=0, fresh_threshold=5, first_enhance=1),
+                       max_order=1, fresh_threshold=4, first_enhance=1),
     "arcache_slow": dict(backend="huawei", mode="ARCache", steps=25,
                          threshold=0.10, erc=True, order=2, ksi=0.5),
     "arcache_fast": dict(backend="huawei", mode="ARCache", steps=25,
