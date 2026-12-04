@@ -59,9 +59,6 @@ def main():
     sys.path.insert(0, str(VBENCH))
     import torch
     import torch_npu
-    from vbench_pyav import install_decoder
-
-    install_decoder()
     from vbench2_beta_i2v import VBenchI2V
 
     torch.npu.set_device(args.device)
