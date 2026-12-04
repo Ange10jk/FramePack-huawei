@@ -10,10 +10,24 @@ from run_vbench_i2v import DIMENSIONS, FULL_INFO, VBENCH
 
 
 def adapt_device(dimension, device, cache):
+    if dimension in {"background_consistency", "aesthetic_quality", "i2v_background"}:
+        import clip
+
+        clip.load = partial(clip.load, download_root=str(cache / "clip_model"))
+
     if dimension == "i2v_background":
+        import torch
+        from dreamsim import dreamsim
         from vbench2_beta_i2v import i2v_background
 
-        i2v_background.dreamsim = partial(i2v_background.dreamsim, device=device, cache_dir=str(cache / "dreamsim"))
+        def load_dreamsim(pretrained):
+            hub_dir = torch.hub.get_dir()
+            try:
+                return dreamsim(pretrained=pretrained, device=device, cache_dir=str(cache / "dreamsim"))
+            finally:
+                torch.hub.set_dir(hub_dir)
+
+        i2v_background.dreamsim = load_dreamsim
     elif dimension == "motion_smoothness":
         import torch
         from vbench import motion_smoothness
@@ -45,6 +59,9 @@ def main():
     sys.path.insert(0, str(VBENCH))
     import torch
     import torch_npu
+    from vbench_pyav import install_decoder
+
+    install_decoder()
     from vbench2_beta_i2v import VBenchI2V
 
     torch.npu.set_device(args.device)
