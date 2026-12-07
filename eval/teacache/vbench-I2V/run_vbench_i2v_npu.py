@@ -63,6 +63,8 @@ def main():
 
     torch.npu.set_device(args.device)
     entries = json.loads(args.full_info.read_text(encoding="utf-8"))
+        # Different from standard VBench: here we use input image fed into FramePack-f1 as reference, which may be resized to nearest bucket
+
     for entry in entries:
         entry["custom_image_path"] = str(args.image_dir.absolute() / entry.pop("image_name"))
 
